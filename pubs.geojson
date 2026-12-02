@@ -1,0 +1,556 @@
+{
+  "type": "FeatureCollection",
+  "name": "Pubs of NZ",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "si-01-otoromiro",
+      "properties": {
+        "n": 1,
+        "name": "Ōtoromiro Hotel",
+        "island": "south",
+        "town": "Governors Bay",
+        "region": "Canterbury",
+        "address": "52 Main Road, Governors Bay 8971",
+        "page": 9,
+        "geocode": "osm-amenity-restaurant",
+        "id": "si-01-otoromiro"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          172.6481116,
+          -43.6237792
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "si-02-duvauchelle",
+      "properties": {
+        "n": 2,
+        "name": "Duvauchelle Hotel",
+        "island": "south",
+        "town": "Duvauchelle",
+        "region": "Canterbury",
+        "address": "6026 Christchurch Akaroa Road (SH75), Duvauchelle 7545",
+        "page": 19,
+        "geocode": "address-pin-licence-register",
+        "id": "si-02-duvauchelle"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          172.9268608,
+          -43.7510676
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "si-03-careys-bay",
+      "properties": {
+        "n": 3,
+        "name": "Carey's Bay Historic Hotel",
+        "island": "south",
+        "town": "Careys Bay",
+        "region": "Otago",
+        "address": "17 Macandrew Road, Careys Bay, Port Chalmers 9023",
+        "page": 25,
+        "geocode": "osm-amenity-pub",
+        "id": "si-03-careys-bay"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          170.6221914,
+          -45.8078248
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "si-04-pier-kaikoura",
+      "properties": {
+        "n": 4,
+        "name": "Pier Hotel",
+        "island": "south",
+        "town": "Kaikōura",
+        "region": "Canterbury",
+        "address": "1 Avoca Street, Kaikōura 7300",
+        "page": 35,
+        "geocode": "osm-the-pier-hotel",
+        "id": "si-04-pier-kaikoura"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          173.700956,
+          -42.4145317
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "si-05-kurow",
+      "properties": {
+        "n": 5,
+        "name": "Kurow Hotel",
+        "island": "south",
+        "town": "Kurow",
+        "region": "Canterbury",
+        "address": "Bledisloe Street, Kurow 9435",
+        "page": 43,
+        "geocode": "osm",
+        "id": "si-05-kurow"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          170.4695245,
+          -44.7326812
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "si-06-tophouse",
+      "properties": {
+        "n": 6,
+        "name": "Tophouse Historic Inn",
+        "island": "south",
+        "town": "Tophouse",
+        "region": "Tasman",
+        "address": "Tophouse Road, Tophouse, Tasman 7072",
+        "page": 51,
+        "geocode": "osm-tourism-hotel",
+        "id": "si-06-tophouse"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          172.9020959,
+          -41.7639307
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "si-07-river-inn",
+      "properties": {
+        "n": 7,
+        "name": "River Inn",
+        "island": "south",
+        "town": "Tākaka",
+        "region": "Tasman",
+        "address": "Waitapu Wharf Road, Tākaka 7110",
+        "page": 59,
+        "geocode": "osm",
+        "id": "si-07-river-inn"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          172.8004078,
+          -40.8327436
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "si-08-mussel-inn",
+      "properties": {
+        "n": 8,
+        "name": "The Mussel Inn",
+        "island": "south",
+        "town": "Onekaka",
+        "region": "Tasman",
+        "address": "Tākaka–Collingwood Highway (SH60), Onekaka / Parapara 7182",
+        "page": 67,
+        "geocode": "osm-amenity-restaurant",
+        "id": "si-08-mussel-inn"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          172.7035881,
+          -40.7596438
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "si-09-empire-ross",
+      "properties": {
+        "n": 9,
+        "name": "Historic Empire Hotel",
+        "island": "south",
+        "town": "Ross",
+        "region": "West Coast",
+        "address": "Aylmer Street, Ross, Westland",
+        "page": 77,
+        "geocode": "osm-the-historic-empire-hotel",
+        "id": "si-09-empire-ross"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          170.8165555,
+          -42.899609
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "si-10-nelson-creek",
+      "properties": {
+        "n": 10,
+        "name": "Nelson Creek Hotel",
+        "island": "south",
+        "town": "Nelson Creek",
+        "region": "West Coast",
+        "address": "624 Nelson Creek Road, Nelson Creek / Ngahere 7872",
+        "page": 85,
+        "geocode": "address-pin",
+        "id": "si-10-nelson-creek"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          171.5185572,
+          -42.4060882
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "si-11-blackball-hilton",
+      "properties": {
+        "n": 11,
+        "name": "Formerly the Blackball Hilton",
+        "island": "south",
+        "town": "Blackball",
+        "region": "West Coast",
+        "address": "Hart Street, Blackball 7804",
+        "page": 95,
+        "geocode": "osm",
+        "id": "si-11-blackball-hilton"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          171.4132952,
+          -42.3643173
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "si-12-royal-naseby",
+      "properties": {
+        "n": 12,
+        "name": "Royal Hotel",
+        "island": "south",
+        "town": "Naseby",
+        "region": "Otago",
+        "address": "Earne Street, Naseby 9396",
+        "page": 103,
+        "geocode": "osm",
+        "id": "si-12-royal-naseby"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          170.1477584,
+          -45.0237604
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "si-13-blacks-ophir",
+      "properties": {
+        "n": 13,
+        "name": "Blacks Hotel",
+        "island": "south",
+        "town": "Ophir",
+        "region": "Otago",
+        "address": "Swindon Street, Ophir 9376",
+        "page": 111,
+        "geocode": "osm",
+        "id": "si-13-blacks-ophir"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          169.6085014,
+          -45.1081537
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "si-14-eagle-bluff",
+      "properties": {
+        "n": 14,
+        "name": "Eagle Hotel",
+        "island": "south",
+        "town": "Bluff",
+        "region": "Southland",
+        "address": "134 Gore Street, Bluff 9814",
+        "page": 119,
+        "geocode": "osm",
+        "id": "si-14-eagle-bluff"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          168.3417688,
+          -46.5989328
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "ni-15-awakino",
+      "properties": {
+        "n": 15,
+        "name": "Awakino Hotel",
+        "island": "north",
+        "town": "Awakino",
+        "region": "Waikato",
+        "address": "4 Gribbin Street, Awakino 4376",
+        "page": 127,
+        "geocode": "official-site-plus-osm-house",
+        "id": "ni-15-awakino"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          174.6291006,
+          -38.6526018
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "ni-16-whangamomona",
+      "properties": {
+        "n": 16,
+        "name": "Whangamomona Hotel",
+        "island": "north",
+        "town": "Whangamōmona",
+        "region": "Manawatū-Whanganui",
+        "address": "Whangamōmona Road, Whangamōmona, Stratford District",
+        "page": 135,
+        "geocode": "osm",
+        "id": "ni-16-whangamomona"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          174.73588,
+          -39.1448443
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "ni-17-thistle-inn",
+      "properties": {
+        "n": 17,
+        "name": "The Thistle Inn",
+        "island": "north",
+        "town": "Wellington",
+        "region": "Wellington",
+        "address": "3 Mulgrave Street, Thorndon, Wellington 6011",
+        "page": 145,
+        "geocode": "osm-amenity-pub",
+        "id": "ni-17-thistle-inn"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          174.7796332,
+          -41.2776965
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "ni-18-royal-featherston",
+      "properties": {
+        "n": 18,
+        "name": "Royal Hotel",
+        "island": "north",
+        "town": "Featherston",
+        "region": "Wellington",
+        "address": "22 Revans Street, Featherston",
+        "page": 153,
+        "geocode": "osm-the-royal-hotel",
+        "id": "ni-18-royal-featherston"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          175.3223411,
+          -41.1169896
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "ni-19-murphys-law",
+      "properties": {
+        "n": 19,
+        "name": "Murphy's Law Irish Bar",
+        "island": "north",
+        "town": "Drury",
+        "region": "Auckland",
+        "address": "200 Great South Road, Drury, Auckland 2113",
+        "page": 161,
+        "geocode": "official-site-address-pin",
+        "id": "ni-19-murphys-law"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          174.9512322,
+          -37.1003311
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "ni-20-the-landing",
+      "properties": {
+        "n": 20,
+        "name": "The Landing",
+        "island": "north",
+        "town": "Onehunga",
+        "region": "Auckland",
+        "address": "Onehunga Harbour Road, Onehunga, Auckland 1061 (ex Manukau Hotel)",
+        "page": 169,
+        "geocode": "osm-amenity-restaurant",
+        "id": "ni-20-the-landing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          174.7856517,
+          -36.9311558
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "ni-21-puhoi",
+      "properties": {
+        "n": 21,
+        "name": "The Puhoi Pub",
+        "island": "north",
+        "town": "Pūhoi",
+        "region": "Auckland",
+        "address": "Saleyards Road, Pūhoi 0951",
+        "page": 175,
+        "geocode": "osm-amenity-pub",
+        "id": "ni-21-puhoi"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          174.6605455,
+          -36.5122468
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "ni-22-dargaville",
+      "properties": {
+        "n": 22,
+        "name": "Dargaville Central Hotel",
+        "island": "north",
+        "town": "Dargaville",
+        "region": "Northland",
+        "address": "Victoria Street, Dargaville 0310",
+        "page": 185,
+        "geocode": "osm-central-hotel",
+        "id": "ni-22-dargaville"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          173.8680365,
+          -35.9434394
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "ni-23-duke-russell",
+      "properties": {
+        "n": 23,
+        "name": "Duke of Marlborough",
+        "island": "north",
+        "town": "Russell",
+        "region": "Northland",
+        "address": "35 The Strand, Russell (Kororāreka)",
+        "page": 193,
+        "geocode": "osm",
+        "id": "ni-23-duke-russell"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          174.1214456,
+          -35.2611767
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "ni-24-mangonui",
+      "properties": {
+        "n": 24,
+        "name": "Mangonui Hotel",
+        "island": "north",
+        "town": "Mangōnui",
+        "region": "Northland",
+        "address": "112 Waterfront Drive, Mangōnui 0420",
+        "page": 203,
+        "geocode": "listing-address-osm-house",
+        "id": "ni-24-mangonui"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          173.536815,
+          -34.9902393
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "ni-25-homestead-kerikeri",
+      "properties": {
+        "n": 25,
+        "name": "The Homestead Sports Bar",
+        "island": "north",
+        "town": "Kerikeri",
+        "region": "Northland",
+        "address": "15 Homestead Road, Kerikeri 0230",
+        "page": 209,
+        "geocode": "osm-homestead-restaurant-bars",
+        "id": "ni-25-homestead-kerikeri"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          173.9466141,
+          -35.2272394
+        ]
+      }
+    }
+  ]
+}

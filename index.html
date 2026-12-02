@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0f1216">
+<title>Pubs of NZ</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+  :root { --bg:#0f1216; --panel:#171c22; --line:#26303a; --ink:#e8eef4; --dim:#93a3b1; --si:#f4a261; --ni:#5aa9e6; --you:#e07a5f; }
+  * { box-sizing: border-box; }
+  html, body { height:100%; margin:0; background:var(--bg); color:var(--ink); font:16px/1.4 system-ui,-apple-system,sans-serif; }
+  #bar { position:absolute; z-index:500; left:10px; right:10px; top:10px; background:color-mix(in srgb, var(--panel) 92%, transparent); border:1px solid var(--line); border-radius:12px; padding:10px 12px; }
+  h1 { font-size:16px; margin:0 0 6px; }
+  .row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+  .chip { border:1px solid var(--line); background:#131820; color:var(--ink); border-radius:999px; padding:7px 11px; font:inherit; font-size:14px; cursor:pointer; }
+  .chip.on { border-color:currentColor; }
+  .chip.si { color:var(--si); }
+  .chip.ni { color:var(--ni); }
+  .chip.you { color:var(--you); }
+  #bar .row + .row { margin-top:6px; }
+  #q { flex:1 1 140px; min-width:120px; background:#0b0e12; color:var(--ink); border:1px solid var(--line); border-radius:9px; padding:8px 10px; font:inherit; font-size:16px; }
+  #status { color:var(--dim); font-size:12px; margin-top:6px; }
+  #list { max-height:40vh; overflow:auto; margin-top:8px; display:none; border-top:1px solid var(--line); padding-top:8px; }
+  #list.on { display:block; }
+  .item { display:block; width:100%; text-align:left; background:transparent; color:var(--ink); border:0; border-radius:8px; padding:8px 6px; font:inherit; cursor:pointer; }
+  .item:hover { background:#131820; }
+  .item .meta { color:var(--dim); font-size:12px; }
+  .dot { display:inline-block; width:8px; height:8px; border-radius:50%; margin-right:6px; }
+  #map { height:100%; }
+  .leaflet-container { background:#0b0e12; }
+  .leaflet-popup-content-wrapper { background:var(--panel); color:var(--ink); border-radius:12px; }
+  .leaflet-popup-tip { background:var(--panel); }
+  .leaflet-popup-content a { color:var(--si); }
+</style>
+</head>
+<body>
+<div id="bar">
+  <h1>Pubs of NZ</h1>
+  <div class="row">
+    <button type="button" class="chip si on" id="tog-si" aria-pressed="true">South Island</button>
+    <button type="button" class="chip ni on" id="tog-ni" aria-pressed="true">North Island</button>
+    <button type="button" class="chip you" id="tog-me" aria-pressed="false">Near me</button>
+    <button type="button" class="chip" id="tog-list" aria-pressed="false">List</button>
+    <input id="q" type="search" placeholder="Search a pub or town" autocomplete="off">
+  </div>
+  <div id="status">Loading…</div>
+  <div id="list"></div>
+</div>
+<div id="map"></div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+(function () {
+  var SI = "#f4a261", NI = "#5aa9e6", YOU = "#e07a5f";
+  var showSi = true, showNi = true, query = "", payload = null, you = null;
+  var layer = L.layerGroup();
+  var youLayer = L.layerGroup();
+  var map = L.map("map", { zoomControl: true }).setView([-41.3, 173.2], 6);
+  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    maxZoom: 19,
+    attribution: "&copy; OpenStreetMap"
+  }).addTo(map);
+  layer.addTo(map);
+  youLayer.addTo(map);
+
+  function el(id) { return document.getElementById(id); }
+  function haversineMi(aLat, aLon, bLat, bLon) {
+    var R = 3959, dLat = (bLat - aLat) * Math.PI / 180, dLon = (bLon - aLon) * Math.PI / 180;
+    var x = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+      Math.cos(aLat * Math.PI / 180) * Math.cos(bLat * Math.PI / 180) *
+      Math.sin(dLon / 2) * Math.sin(dLon / 2);
+    return R * 2 * Math.asin(Math.sqrt(x));
+  }
+  function visible() {
+    var q = query.trim().toLowerCase();
+    return (payload.pubs || []).filter(function (p) {
+      if (p.island === "south" && !showSi) return false;
+      if (p.island === "north" && !showNi) return false;
+      if (!q) return true;
+      var blob = [p.name, p.town, p.region, p.address, String(p.n)].join(" ").toLowerCase();
+      return blob.indexOf(q) !== -1;
+    }).map(function (p) {
+      var copy = Object.assign({}, p);
+      copy.miles = you ? haversineMi(you.lat, you.lon, p.lat, p.lon) : null;
+      return copy;
+    }).sort(function (a, b) {
+      if (a.miles != null && b.miles != null) return a.miles - b.miles;
+      return a.n - b.n;
+    });
+  }
+  function pinColor(p) { return p.island === "south" ? SI : NI; }
+  function mapsUrl(p) {
+    return "https://www.google.com/maps?q=" + encodeURIComponent(p.lat + "," + p.lon);
+  }
+  function popupHtml(p) {
+    var dist = p.miles != null ? "<div>" + p.miles.toFixed(1) + " mi from you</div>" : "";
+    return "<strong>" + p.n + ". " + p.name + "</strong>" +
+      "<div>" + p.address + "</div>" +
+      "<div>" + p.town + " · " + p.region + " · " + (p.island === "south" ? "South Island" : "North Island") + "</div>" +
+      dist +
+      "<div><a href=\"" + mapsUrl(p) + "\" target=\"_blank\" rel=\"noopener\">Google Maps</a></div>";
+  }
+  function draw() {
+    layer.clearLayers();
+    var rows = visible();
+    var bounds = [];
+    rows.forEach(function (p) {
+      var m = L.circleMarker([p.lat, p.lon], {
+        radius: 8,
+        color: "#0b0e12",
+        weight: 1,
+        fillColor: pinColor(p),
+        fillOpacity: 0.95
+      }).bindPopup(popupHtml(p));
+      m._pubId = p.id;
+      layer.addLayer(m);
+      bounds.push([p.lat, p.lon]);
+    });
+    youLayer.clearLayers();
+    if (you) {
+      L.circleMarker([you.lat, you.lon], {
+        radius: 7,
+        color: "#0b0e12",
+        weight: 1,
+        fillColor: YOU,
+        fillOpacity: 1
+      }).bindPopup("You").addTo(youLayer);
+    }
+    var list = el("list");
+    list.innerHTML = rows.map(function (p) {
+      var dist = p.miles != null ? " · " + p.miles.toFixed(1) + " mi" : "";
+      return "<button type=\"button\" class=\"item\" data-id=\"" + p.id + "\">" +
+        "<span class=\"dot\" style=\"background:" + pinColor(p) + "\"></span>" +
+        p.n + ". " + p.name +
+        "<div class=\"meta\">" + p.town + dist + "</div></button>";
+    }).join("");
+    el("status").textContent = rows.length + " of " + payload.count +
+      (you ? " · nearest " + (rows[0] ? rows[0].name + " " + rows[0].miles.toFixed(1) + " mi" : "") : "");
+    if (!query && !you && rows.length === payload.count) {
+      map.fitBounds(L.latLngBounds(bounds).pad(0.12));
+    }
+  }
+  function openId(id) {
+    var p = (payload.pubs || []).filter(function (x) { return x.id === id; })[0];
+    if (!p) return;
+    map.setView([p.lat, p.lon], 15);
+    layer.eachLayer(function (m) {
+      if (m._pubId === id) m.openPopup();
+    });
+  }
+  function toggle(btn, on) {
+    btn.classList.toggle("on", on);
+    btn.setAttribute("aria-pressed", on ? "true" : "false");
+  }
+  el("tog-si").addEventListener("click", function () {
+    showSi = !showSi; toggle(el("tog-si"), showSi); draw();
+  });
+  el("tog-ni").addEventListener("click", function () {
+    showNi = !showNi; toggle(el("tog-ni"), showNi); draw();
+  });
+  el("tog-list").addEventListener("click", function () {
+    var on = !el("list").classList.contains("on");
+    el("list").classList.toggle("on", on);
+    toggle(el("tog-list"), on);
+  });
+  el("tog-me").addEventListener("click", function () {
+    if (!navigator.geolocation) {
+      el("status").textContent = "Geolocation not available in this browser.";
+      return;
+    }
+    navigator.geolocation.getCurrentPosition(function (pos) {
+      you = { lat: pos.coords.latitude, lon: pos.coords.longitude };
+      toggle(el("tog-me"), true);
+      draw();
+      map.setView([you.lat, you.lon], 8);
+    }, function () {
+      el("status").textContent = "Location permission denied — list stays in book order.";
+    }, { enableHighAccuracy: true, timeout: 15000 });
+  });
+  el("q").addEventListener("input", function (e) {
+    query = e.target.value;
+    draw();
+  });
+  el("list").addEventListener("click", function (e) {
+    var btn = e.target.closest("[data-id]");
+    if (btn) openId(btn.getAttribute("data-id"));
+  });
+
+  fetch("pubs.json").then(function (r) { return r.json(); }).then(function (data) {
+    payload = data;
+    draw();
+    var params = new URLSearchParams(location.search);
+    var id = params.get("id");
+    if (id) openId(id);
+  }).catch(function () {
+    el("status").textContent = "Could not load pubs.json";
+  });
+})();
+</script>
+</body>
+</html>
